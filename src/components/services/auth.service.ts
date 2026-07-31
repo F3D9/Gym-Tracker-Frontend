@@ -1,0 +1,45 @@
+
+const API_URL = import.meta.env.VITE_API_URL;
+
+export async function register(name: string, email: string, password: string) {
+  const res = await fetch(`${API_URL}/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, email, password }),
+  })
+
+  if (!res.ok) {
+    const error = await res.json()
+    console.log(error)
+    throw new Error('Error al registrarse')
+  }
+  return res.json()
+}
+
+export async function login(email: string, password: string) {
+  const res = await fetch(`${API_URL}/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  })
+
+  if (!res.ok) throw new Error('Credenciales inválidas')
+  return res.json()
+}
+
+export async function getToken(){
+  const res = await fetch(`${API_URL}/auth/me`, {
+    method: 'GET',
+    credentials: 'include',
+  })
+  
+  return res.json();
+}
+
+export async function logout() {
+  await fetch(`${API_URL}/auth/logout`, {
+    method: 'POST',
+    credentials: 'include',
+  })
+}
+

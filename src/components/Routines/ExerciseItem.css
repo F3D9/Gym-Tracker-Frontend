@@ -1,0 +1,361 @@
+/* ---------------- Exercise ---------------- */
+
+.modal-exercise-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  width: 100%;
+}
+
+.modal-exercise-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: var(--space-2);
+  border-bottom: 2px solid var(--color-border);
+}
+
+.modal-exercise-info {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.modal-exercise-order {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-accent);
+  color: var(--color-bg);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-black);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+}
+
+.modal-exercise-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.01em;
+  color: var(--color-text);
+  text-transform: uppercase;
+}
+
+.remove-exercise-btn,
+.remove-set-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  line-height: 1;
+}
+
+.remove-exercise-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-muted);
+  transition: color var(--transition), background var(--transition);
+}
+
+.remove-exercise-btn:hover {
+  color: var(--color-error);
+  background: var(--color-border);
+}
+
+.remove-exercise-btn:focus-visible,
+.remove-set-btn:focus-visible,
+.set-order-btn:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+/* TABLA */
+
+.exercise-table {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.exercise-table-header,
+.exercise-set-row {
+  display: grid;
+  grid-template-columns: 40px 1fr 1fr 28px;
+  align-items: center;
+  column-gap: var(--space-2);
+}
+
+/* Header de columnas: mismo lenguaje que .sets-header-row en WorkoutModal */
+.exercise-table-header {
+  height: 22px;
+  padding: 0 var(--space-1);
+  font-family: var(--font-body);
+  font-size: var(--text-xs);
+  color: var(--color-text-dim);
+  text-transform: uppercase;
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.03em;
+}
+
+.exercise-table-header span {
+  text-align: center;
+}
+
+/* Fila de cada set, con fondo propio igual que .workout-set-row */
+.exercise-set-row {
+  min-height: 40px;
+  padding: var(--space-1) var(--space-1);
+  background: var(--color-bg);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+
+.exercise-set-row:hover {
+  background: var(--color-surface);
+}
+
+/* SET ORDER BUTTON + MENU */
+
+.set-order-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.set-order-btn {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface-2);
+  color: var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  cursor: pointer;
+  transition: border-color var(--transition), transform 100ms ease;
+}
+
+.set-order-btn:active {
+  transform: scale(0.94);
+}
+
+.set-order-btn.normal {
+  color: var(--color-set-normal);
+  border-color: var(--color-border);
+}
+
+.set-order-btn.superset {
+  color: var(--color-set-superset);
+  border-color: var(--color-set-superset);
+}
+
+.set-order-btn.topset {
+  color: var(--color-set-topset);
+  border-color: var(--color-set-topset);
+}
+
+.set-order-btn.dropset {
+  color: var(--color-set-dropset);
+  border-color: var(--color-set-dropset);
+}
+
+.set-order-btn.backoff {
+  color: var(--color-set-backoff);
+  border-color: var(--color-set-backoff);
+}
+
+.set-order-btn.assisted {
+  color: var(--color-set-assisted);
+  border-color: var(--color-set-assisted);
+}
+
+.set-order-btn.warmup {
+  color: var(--color-set-warmup);
+  border-color: var(--color-set-warmup);
+}
+
+.set-type-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 140px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+.set-type-option {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease;
+  border-left: 3px solid transparent;
+}
+
+.set-type-option:hover {
+  background: var(--color-surface-2);
+}
+
+.set-type-option.active {
+  background: var(--color-surface-2);
+  font-weight: var(--weight-semibold);
+}
+
+.set-type-option.normal.active,
+.set-type-option.normal:hover {
+  border-left-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+.set-type-option.superset.active,
+.set-type-option.superset:hover {
+  border-left-color: var(--color-set-superset);
+  color: var(--color-set-superset);
+}
+
+.set-type-option.topset.active,
+.set-type-option.topset:hover {
+  border-left-color: var(--color-set-topset);
+  color: var(--color-set-topset);
+}
+
+.set-type-option.dropset.active,
+.set-type-option.dropset:hover {
+  border-left-color: var(--color-set-dropset);
+  color: var(--color-set-dropset);
+}
+
+.set-type-option.backoff.active,
+.set-type-option.backoff:hover {
+  border-left-color: var(--color-set-backoff);
+  color: var(--color-set-backoff);
+}
+
+.set-type-option.assisted.active,
+.set-type-option.assisted:hover {
+  border-left-color: var(--color-set-assisted);
+  color: var(--color-set-assisted);
+}
+
+.set-type-option.warmup.active,
+.set-type-option.warmup:hover {
+  border-left-color: var(--color-set-warmup);
+  color: var(--color-set-warmup);
+}
+
+/* INPUTS — mismo estilo que .set-input en WorkoutModal */
+
+.set-input {
+  width: 100%;
+  padding: var(--space-1) 0;
+  background: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-normal);
+  font-variant-numeric: tabular-nums;
+  transition: border-color var(--transition);
+  box-sizing: border-box;
+}
+
+.set-input:focus {
+  outline: none;
+  border-color: var(--color-accent-dim);
+}
+
+.set-input::-webkit-outer-spin-button,
+.set-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.set-input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* BOTONES */
+
+.remove-set-btn {
+  width: 26px;
+  height: 26px;
+  color: var(--color-text-muted);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition), background var(--transition);
+}
+
+.remove-set-btn:hover:not(:disabled) {
+  color: var(--color-error);
+  background: var(--color-border);
+}
+
+.remove-set-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.btn-add-set {
+  margin-top: var(--space-1);
+  padding: var(--space-3);
+  background: transparent;
+  border: 1.5px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition);
+}
+
+.btn-add-set:hover {
+  border-color: var(--color-accent);
+  background: var(--color-surface);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 380px) {
+  .exercise-table-header,
+  .exercise-set-row {
+    grid-template-columns: 34px 1fr 1fr 24px;
+    column-gap: var(--space-1);
+  }
+}

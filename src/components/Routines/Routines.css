@@ -1,0 +1,164 @@
+/* src/pages/Routines.css */
+
+.routines {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-8);
+}
+
+.routines-header {
+  margin-bottom: var(--space-8);
+}
+
+.routines-header h1 {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-black);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.routines-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-4);
+}
+
+.routine-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-6);
+  min-height: 160px;
+}
+
+.routine-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.routine-name {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-1);
+}
+
+.routine-meta {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* Menú 3 puntos */
+.routine-menu {
+  position: relative;
+}
+
+.routine-menu-btn {
+  font-size: var(--text-lg);
+  color: var(--color-text-muted);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  transition: color var(--transition);
+  letter-spacing: 2px;
+}
+
+.routine-menu-btn:hover {
+  color: var(--color-text);
+}
+
+.routine-dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + var(--space-2));
+  background-color: var(--color-surface-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-width: 140px;
+  z-index: 10;
+}
+
+.routine-menu:hover .routine-dropdown {
+  display: flex;
+  flex-direction: column;
+}
+
+.routine-dropdown button {
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  text-align: left;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.routine-dropdown button:hover {
+  background-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.dropdown-danger:hover {
+  color: var(--color-error) !important;
+}
+
+/* Botón iniciar */
+.routine-start-btn {
+  width: 100%;
+  padding: var(--space-3);
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  transition: opacity var(--transition);
+}
+
+.routine-start-btn:hover {
+  opacity: 0.85;
+}
+
+/* Card crear rutina */
+.routine-card-create {
+  background-color: transparent;
+  border: 2px dashed var(--color-border);
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.routine-card-create span {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.routine-card-create:hover {
+  border-color: var(--color-accent-dim);
+}
+
+.routine-card-create:hover span {
+  color: var(--color-accent);
+}
+
+@media (max-width: 640px) {
+  .routines {
+    padding: var(--space-6) var(--space-4);
+  }
+
+  .routines-grid {
+    grid-template-columns: 1fr;
+  }
+}
