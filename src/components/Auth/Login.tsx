@@ -15,8 +15,7 @@ export default function Login() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     try {
-      const data = await login(email, password)
-      document.cookie = `jwt=${data.accessToken}; path=/; max-age=${1 * 24 * 60 * 60}`
+      await login(email, password)
       setIsLoggedIn(true)
       navigate('/dashboard')
     } catch (err: any) {
