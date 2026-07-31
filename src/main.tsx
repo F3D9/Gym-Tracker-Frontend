@@ -10,6 +10,12 @@ import './index.css'
 import Navbar from './components/Navbar/Navbar'
 import { AuthProvider } from './components/services/authcontext'
 
+const redirect = sessionStorage.redirect
+delete sessionStorage.redirect
+if (redirect && redirect !== location.href) {
+  history.replaceState(null, '', redirect)
+}
+
 createRoot(document.getElementById('root')!).render(
   <AuthProvider>
     <StrictMode>
