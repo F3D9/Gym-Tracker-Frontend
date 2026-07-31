@@ -1,4 +1,4 @@
-import type { Exercise, Routine } from '../types/RoutineTypes'
+import type { Exercise} from '../types/RoutineTypes'
 import type { WorkoutExercise } from '../types/WorkoutTypes'
 
 const API_URL = import.meta.env.VITE_API_URL

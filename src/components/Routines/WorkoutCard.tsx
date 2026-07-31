@@ -16,7 +16,7 @@ interface Exercise {
 interface WorkoutCardProps {
   routineName: string
   startTime: string
-  durationMinutes: number
+  durationMinutes: string
   totalWeight: number
   exercises: Exercise[]
 }

@@ -16,7 +16,6 @@ interface ExerciseItemProps {
 }
 
 export default function ExerciseItem({
-  index,
   name,
   sets,
   onRemoveExercise,
