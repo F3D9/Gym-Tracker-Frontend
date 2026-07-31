@@ -67,7 +67,6 @@ export async function getExercises(){
 }
 
 export async function CreateWorkout(
-  name: string,
   exercises: WorkoutExercise[],
   duration: number,
   routine_id:number

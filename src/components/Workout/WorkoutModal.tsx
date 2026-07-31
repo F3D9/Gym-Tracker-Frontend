@@ -315,7 +315,7 @@ export default function WorkoutModal({ routineId, onClose }: WorkoutModalProps) 
         <div className="modal-footer">
           <button className="btn-ghost" onClick={onClose}>Cancelar</button>
           <button className="btn-accent" onClick={() => {
-            CreateWorkout(workoutName, workoutExercises, elapsed, routineId)
+            CreateWorkout(workoutExercises, elapsed, routineId)
             onClose()
           }}>
             Finalizar entrenamiento
