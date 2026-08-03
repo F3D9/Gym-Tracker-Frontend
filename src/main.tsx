@@ -19,7 +19,7 @@ if (redirect && redirect !== location.href) {
 createRoot(document.getElementById('root')!).render(
   <AuthProvider>
     <StrictMode>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Navbar />
         <Routes>
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
