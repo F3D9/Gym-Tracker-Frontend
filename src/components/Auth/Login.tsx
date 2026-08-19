@@ -64,8 +64,6 @@ export default function Login() {
         </form>
         <p className="auth-footer">
           ¿No tenés cuenta? <a href="/register">Registrate</a>
-        </p>
-        <p className="auth-footer">
           <button onClick={handleGuest} >Iniciar Sesion como Invitado</button>
         </p>
       </div>
