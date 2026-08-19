@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { login } from '../services/auth.service'
+import { login, loginGuest } from '../services/auth.service'
 import './Register.css'
 import { useAuth } from '../services/authcontext'
 
@@ -16,6 +16,16 @@ export default function Login() {
     e.preventDefault()
     try {
       await login(email, password)
+      setIsLoggedIn(true)
+      navigate('/dashboard')
+    } catch (err: any) {
+      setError(err.message)
+    }
+  }
+
+  const handleGuest = async () => {
+    try {
+      await loginGuest()
       setIsLoggedIn(true)
       navigate('/dashboard')
     } catch (err: any) {
@@ -54,6 +64,9 @@ export default function Login() {
         </form>
         <p className="auth-footer">
           ¿No tenés cuenta? <a href="/register">Registrate</a>
+        </p>
+        <p className="auth-footer">
+          <button onClick={handleGuest} >Iniciar Sesion como Invitado</button>
         </p>
       </div>
     </div>

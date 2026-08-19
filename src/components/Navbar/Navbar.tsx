@@ -22,7 +22,7 @@ export default function Navbar() {
       <ul className="navbar-links">
         <li><Link to="/dashboard">Entrenamientos</Link></li>
         <li><Link to="/routines">Rutinas</Link></li>
-        {/* <li><Link to="/settings">Ajustes</Link></li> */}
+        <li><Link to="/settings">Ajustes</Link></li>
       </ul>
 
       <div className="navbar-actions">

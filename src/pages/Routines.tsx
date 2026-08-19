@@ -3,7 +3,7 @@ import RoutineCard from '../components/Routines/Routines'
 import CreateRoutineModal from '../components/Routines/RoutineModal'
 import WorkoutModal from '../components/Workout/WorkoutModal'
 import '../components/Routines/Routines.css'
-import { LoadRoutines } from '../components/services/routine.service'
+import { LoadRoutines, deleteRoutine } from '../components/services/routine.service'
 import type { Routine } from '../components/types/RoutineTypes'
 
 export default function Routines() {
@@ -40,7 +40,7 @@ export default function Routines() {
             name={routine.name}
             onStart={() => setActiveRoutineId(routine.routine_id)}
             onEdit={() => console.log('editar', routine.routine_id)}
-            onDelete={() => console.log('eliminar', routine.routine_id)}
+            onDelete={() => deleteRoutine(routine.routine_id)}
           />
         ))}
         <RoutineCard onCreate={() => setShowModal(true)} />

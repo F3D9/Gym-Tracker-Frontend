@@ -34,7 +34,7 @@ export async function getToken(){
     method: 'GET',
     credentials: 'include',
   })
-  
+
   return res.json();
 }
 
@@ -43,5 +43,16 @@ export async function logout() {
     method: 'POST',
     credentials: 'include',
   })
+}
+
+export async function loginGuest(){
+  const res = await fetch(`${API_URL}/auth/guest`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    credentials: 'include',
+  })
+
+  if (!res.ok) throw new Error('Credenciales inválidas')
+  return res.json()
 }
 

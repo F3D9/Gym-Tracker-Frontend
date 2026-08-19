@@ -49,6 +49,36 @@ export async function LoadRoutines(){
   return data;
 }
 
+export async function getRoutineById(routine_id:number){
+  const res = await fetch(`${API_URL}/routines/${routine_id}`,{
+    method:'GET',
+    credentials:'include',
+    headers: { 'Content-Type': 'application/json' },
+  })
+  const data = await res.json();
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => null)
+    throw new ApiError(body?.message || 'No se pudo cargar las rutinas')
+  }
+  
+  return data;
+}
+
+export async function deleteRoutine(id:number){
+  const res = await fetch(`${API_URL}/routines/${id}`,{
+    method:'DELETE',
+    credentials:'include',
+    headers: { 'Content-Type': 'application/json' },
+  })
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => null)
+    throw new ApiError(body?.message || 'No se pudo eliminar la rutina')
+  }
+  
+}
+
 export async function getExercises(){
   const res = await fetch(`${API_URL}/exercises`,{
     method:'GET',
@@ -105,22 +135,6 @@ export async function CreateWorkout(
   return res.json()
 }
 
-export async function getRoutineById(routine_id:number){
-  const res = await fetch(`${API_URL}/routines/${routine_id}`,{
-    method:'GET',
-    credentials:'include',
-    headers: { 'Content-Type': 'application/json' },
-  })
-  const data = await res.json();
-
-  if (!res.ok) {
-    const body = await res.json().catch(() => null)
-    throw new ApiError(body?.message || 'No se pudo cargar las rutinas')
-  }
-  
-  return data;
-}
-
 export async function loadWorkouts(){
   const res = await fetch(`${API_URL}/workout/user`,{
     method:'GET',
@@ -153,4 +167,16 @@ export async function loadPreviousWorkout(routineId:number){
   return data;
 }
 
+export async function deleteWorkout(routineId:number){
+  const res = await fetch(`${API_URL}/workout/${routineId}`,{
+    method:'DELETE',
+    credentials:'include',
+    headers: { 'Content-Type': 'application/json' },
+  })
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => null)
+    throw new ApiError(body?.message || 'No se pudo eliminar el entrenamiento')
+  }
+}
 
