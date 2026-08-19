@@ -22,7 +22,7 @@ export default function Navbar() {
       <ul className="navbar-links">
         <li><Link to="/dashboard">Entrenamientos</Link></li>
         <li><Link to="/routines">Rutinas</Link></li>
-        <li><Link to="/settings">Ajustes</Link></li>
+        {/* <li><Link to="/settings">Ajustes</Link></li> */}
       </ul>
 
       <div className="navbar-actions">
@@ -46,7 +46,7 @@ export default function Navbar() {
         <div className="navbar-mobile-menu" onClick={() => setMenuOpen(false)}>
           <Link to="/dashboard">Entrenamientos</Link>
           <Link to="/routines">Rutinas</Link>
-          <Link to="/settings">Ajustes</Link>
+          {/* <Link to="/settings">Ajustes</Link> */}
           <div className="mobile-menu-actions">
             {isLoggedIn ? (
               <button className="btn-ghost" onClick={handleLogout}>Cerrar sesión</button>
