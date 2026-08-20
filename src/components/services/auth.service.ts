@@ -29,13 +29,16 @@ export async function login(email: string, password: string) {
   return res.json()
 }
 
-export async function getToken(){
-  const res = await fetch(`${API_URL}/auth/me`, {
-    method: 'GET',
-    credentials: 'include',
-  })
-
-  return res.json();
+export async function getToken(): Promise<boolean> {
+  try {
+    const res = await fetch(`${API_URL}/auth/me`, {
+      method: 'GET',
+      credentials: 'include',
+    })
+    return res.ok
+  } catch {
+    return false
+  }
 }
 
 export async function logout() {
