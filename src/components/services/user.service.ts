@@ -1,7 +1,7 @@
 const API_URL = import.meta.env.VITE_API_URL
 
 export async function getCurrentUser() {
-  const res = await fetch(`${API_URL}/users/me`, {
+  const res = await fetch(`${API_URL}/profile/me`, {
     method: 'GET',
     credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
@@ -11,7 +11,7 @@ export async function getCurrentUser() {
 }
 
 export async function updateProfile(data: { name?: string; email?: string }) {
-  const res = await fetch(`${API_URL}/users/me`, {
+  const res = await fetch(`${API_URL}/profile/me`, {
     method: 'PUT',
     credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
@@ -22,7 +22,7 @@ export async function updateProfile(data: { name?: string; email?: string }) {
 }
 
 export async function deleteAccount() {
-  const res = await fetch(`${API_URL}/users/me`, {
+  const res = await fetch(`${API_URL}/profile/me`, {
     method: 'DELETE',
     credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
