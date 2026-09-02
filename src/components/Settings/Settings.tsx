@@ -1,15 +1,65 @@
-// src/pages/Settings.tsx
+import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { getCurrentUser, updateProfile, deleteAccount } from '../services/user.service'
 import './Settings.css'
 
-const mockUser = {
-  name: 'Federico Salgado',
-  email: 'fede@test.com',
-  joinedDate: 'Enero 2025',
-  totalWorkouts: 48,
-  totalWeight: 142300,
+type User = {
+  user_id: number
+  name: string | null
+  email: string | null
+  isGuest: boolean
 }
 
 export default function Settings() {
+  const navigate = useNavigate()
+  const [user, setUser] = useState<User | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => {
+    getCurrentUser()
+      .then((data: User) => {
+        setUser(data)
+        setName(data.name ?? '')
+        setEmail(data.email ?? '')
+      })
+      .catch(() => setError('No se pudo cargar el perfil'))
+      .finally(() => setLoading(false))
+  }, [])
+
+  async function handleSaveProfile() {
+    setSaving(true)
+    setError(null)
+    try {
+      const updated = await updateProfile({ name, email })
+      setUser(updated)
+    } catch {
+      setError('No se pudo guardar los cambios')
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  async function handleDeleteAccount() {
+    const confirmed = window.confirm(
+      'Esta acción es permanente. ¿Seguro que querés eliminar tu cuenta?'
+    )
+    if (!confirmed) return
+
+    try {
+      await deleteAccount()
+      navigate('/login')
+    } catch {
+      setError('No se pudo eliminar la cuenta')
+    }
+  }
+
+  if (loading) return <div className="settings">Cargando...</div>
+  if (!user) return <div className="settings">No se pudo cargar el perfil.</div>
+
   return (
     <div className="settings">
       <div className="settings-header">
@@ -21,26 +71,11 @@ export default function Settings() {
         {/* Avatar y datos principales */}
         <div className="settings-profile">
           <div className="settings-avatar">
-            {mockUser.name.charAt(0)}
+            {(user.name ?? 'I').charAt(0).toUpperCase()}
           </div>
           <div className="settings-profile-info">
-            <h2 className="settings-name">{mockUser.name}</h2>
-            <span className="settings-email">{mockUser.email}</span>
-            <span className="settings-joined">Miembro desde {mockUser.joinedDate}</span>
-          </div>
-        </div>
-
-        <div className="settings-divider" />
-
-        {/* Stats */}
-        <div className="settings-stats">
-          <div className="settings-stat">
-            <span className="stat-value">{mockUser.totalWorkouts}</span>
-            <span className="stat-label">Entrenamientos</span>
-          </div>
-          <div className="settings-stat">
-            <span className="stat-value">{(mockUser.totalWeight / 1000).toFixed(1)}t</span>
-            <span className="stat-label">Peso total levantado</span>
+            <h2 className="settings-name">{user.name ?? 'Invitado'}</h2>
+            <span className="settings-email">{user.email ?? 'Sin email (cuenta de invitado)'}</span>
           </div>
         </div>
 
@@ -49,35 +84,37 @@ export default function Settings() {
         {/* Formulario */}
         <div className="settings-section">
           <h3 className="settings-section-title">Información personal</h3>
-          <div className="settings-fields">
-            <div className="form-group">
-              <label>Nombre</label>
-              <input type="text" defaultValue={mockUser.name} />
-            </div>
-            <div className="form-group">
-              <label>Email</label>
-              <input type="email" defaultValue={mockUser.email} />
-            </div>
-          </div>
-          <button className="btn-save">Guardar cambios</button>
-        </div>
 
-        <div className="settings-divider" />
-
-        {/* Contraseña */}
-        <div className="settings-section">
-          <h3 className="settings-section-title">Contraseña</h3>
-          <div className="settings-fields">
-            <div className="form-group">
-              <label>Contraseña actual</label>
-              <input type="password" placeholder="••••••••" />
-            </div>
-            <div className="form-group">
-              <label>Nueva contraseña</label>
-              <input type="password" placeholder="••••••••" />
-            </div>
-          </div>
-          <button className="btn-save">Cambiar contraseña</button>
+          {user.isGuest ? (
+            <p className="settings-danger-text">
+              Estás usando una cuenta de invitado. Registrate para editar tu perfil y no perder tus datos.
+            </p>
+          ) : (
+            <>
+              <div className="settings-fields">
+                <div className="form-group">
+                  <label>Nombre</label>
+                  <input
+                    type="text"
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+                <div className="form-group">
+                  <label>Email</label>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </div>
+              </div>
+              {error && <p className="settings-danger-text">{error}</p>}
+              <button className="btn-save" onClick={handleSaveProfile} disabled={saving}>
+                {saving ? 'Guardando...' : 'Guardar cambios'}
+              </button>
+            </>
+          )}
         </div>
 
         <div className="settings-divider" />
@@ -86,7 +123,7 @@ export default function Settings() {
         <div className="settings-section settings-danger-zone">
           <h3 className="settings-section-title danger">Zona de peligro</h3>
           <p className="settings-danger-text">Una vez que eliminés tu cuenta, todos tus datos serán borrados permanentemente.</p>
-          <button className="btn-danger">Eliminar cuenta</button>
+          <button className="btn-danger" onClick={handleDeleteAccount}>Eliminar cuenta</button>
         </div>
 
       </div>

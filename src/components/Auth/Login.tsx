@@ -17,7 +17,7 @@ export default function Login() {
     try {
       await login(email, password)
       setIsLoggedIn(true)
-      navigate('/dashboard')
+      navigate('/')
     } catch (err: any) {
       setError(err.message)
     }
@@ -27,7 +27,7 @@ export default function Login() {
     try {
       await loginGuest()
       setIsLoggedIn(true)
-      navigate('/dashboard')
+      navigate('/')
     } catch (err: any) {
       setError(err.message)
     }

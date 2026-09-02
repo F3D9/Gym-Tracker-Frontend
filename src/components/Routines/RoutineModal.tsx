@@ -34,7 +34,7 @@ export default function RoutineModal({ onClose, onSave }: RoutineModalProps) {
 
   return (
     <>
-      <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-overlay">
         <div className="modal" onClick={e => e.stopPropagation()}>
           <div className="modal-header">
             <h2>Nueva rutina</h2>

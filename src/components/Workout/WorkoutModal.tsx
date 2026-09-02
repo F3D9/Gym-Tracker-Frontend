@@ -181,7 +181,7 @@ export default function WorkoutModal({ routineId, onClose }: WorkoutModalProps) 
 
   if (loading) {
     return (
-      <div className="modal-overlay" onClick={onClose}>
+       <div className="modal-overlay">
         <div className="modal" onClick={e => e.stopPropagation()}>
           <p className="modal-empty">Cargando rutina...</p>
         </div>
@@ -191,7 +191,7 @@ export default function WorkoutModal({ routineId, onClose }: WorkoutModalProps) 
 
   if (error || !routine) {
     return (
-      <div className="modal-overlay" onClick={onClose}>
+       <div className="modal-overlay">
         <div className="modal" onClick={e => e.stopPropagation()}>
           <p className="modal-empty">{error || 'Rutina no encontrada'}</p>
           <div className="modal-footer">
@@ -203,7 +203,7 @@ export default function WorkoutModal({ routineId, onClose }: WorkoutModalProps) 
   }
 
   return (
-    <div className="modal-overlay" onClick={onClose}>
+     <div className="modal-overlay">
       <div className="modal modal-workout" onClick={e => e.stopPropagation()}>
         <div className="modal-header">
           <input
