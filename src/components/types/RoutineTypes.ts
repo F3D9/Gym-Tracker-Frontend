@@ -18,4 +18,5 @@ export interface Routine {
   routine_id: number
   name: string
   created_at?: string
+  exercises?: Exercise[]
 }

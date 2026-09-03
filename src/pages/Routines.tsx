@@ -3,25 +3,55 @@ import RoutineCard from '../components/Routines/Routines'
 import CreateRoutineModal from '../components/Routines/RoutineModal'
 import WorkoutModal from '../components/Workout/WorkoutModal'
 import '../components/Routines/Routines.css'
-import { LoadRoutines, deleteRoutine } from '../components/services/routine.service'
-import type { Routine } from '../components/types/RoutineTypes'
+import { LoadRoutines, deleteRoutine, CreateRoutine, UpdateRoutine } from '../components/services/routine.service'
+import type { Routine, Exercise } from '../components/types/RoutineTypes'
 
 export default function Routines() {
   const [showModal, setShowModal] = useState(false)
-  const [activeRoutineId, setActiveRoutineId] = useState<number | null>(null)
+  const [activeRoutineId, setActiveRoutineId] = useState<number | undefined>(undefined)
+  const [editingRoutine, setEditingRoutine] = useState<Routine | undefined>(undefined)
   const [rutinas, setRutinas] = useState<Routine[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
+  const fetchRoutines = async () => {
+    try {
+      const data = await LoadRoutines()
+      setRutinas(data)
+    } catch (err) {
+      setError('No se pudieron cargar las rutinas')
+    } finally {
+      setLoading(false)
+    }
+  }
+
   useEffect(() => {
-    LoadRoutines()
-      .then(setRutinas)
-      .catch(() => setError('No se pudieron cargar las rutinas'))
-      .finally(() => setLoading(false))
+    fetchRoutines()
   }, [])
 
-  const handleSave = () => {
-    setShowModal(false)
+  const handleSave = async (name: string, exercises: Exercise[]) => {
+    try {
+      if (editingRoutine) {
+        await UpdateRoutine(editingRoutine.routine_id, name, exercises)
+      } else {
+        await CreateRoutine(name, exercises)
+      }
+      await fetchRoutines()
+      setShowModal(false)
+      setEditingRoutine(undefined)
+    } catch (err: any) {
+      alert(err.message || 'Error al guardar la rutina')
+    }
+  }
+
+  const handleDelete = async (id: number) => {
+    if (!window.confirm('¿Estás seguro de que quieres eliminar esta rutina?')) return
+    try {
+      await deleteRoutine(id)
+      await fetchRoutines()
+    } catch (err: any) {
+      alert(err.message || 'No se pudo eliminar la rutina')
+    }
   }
 
   if (loading) return <p>Cargando rutinas...</p>
@@ -39,8 +69,11 @@ export default function Routines() {
             id={routine.routine_id}
             name={routine.name}
             onStart={() => setActiveRoutineId(routine.routine_id)}
-            onEdit={() => console.log('editar', routine.routine_id)}
-            onDelete={() => deleteRoutine(routine.routine_id)}
+            onEdit={() => {
+              setEditingRoutine(routine)
+              setShowModal(true)
+            }}
+            onDelete={() => handleDelete(routine.routine_id)}
           />
         ))}
         <RoutineCard onCreate={() => setShowModal(true)} />
@@ -48,15 +81,19 @@ export default function Routines() {
 
       {showModal && (
         <CreateRoutineModal
-          onClose={() => setShowModal(false)}
+          routine={editingRoutine}
+          onClose={() => {
+            setShowModal(false)
+            setEditingRoutine(undefined)
+          }}
           onSave={handleSave}
         />
       )}
 
-      {activeRoutineId !== null && (
+      {activeRoutineId !== undefined && (
         <WorkoutModal
           routineId={activeRoutineId}
-          onClose={() => setActiveRoutineId(null)}
+          onClose={() => setActiveRoutineId(undefined)}
         />
       )}
     </div>

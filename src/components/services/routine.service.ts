@@ -33,6 +33,34 @@ export async function CreateRoutine(name: string, exercises: Exercise[]) {
   return res.json()
 }
 
+export async function UpdateRoutine(id: number, name: string, exercises: Exercise[]) {
+  const exercise_count = exercises.length;
+  const sets = exercises.flatMap((exercise, exIndex) =>
+    exercise.sets.map((set) => ({
+      exercise_id: exercise.exercise_id,
+      exercise_order: exIndex + 1,
+      set_order: set.order,
+      reps: set.reps,
+      weight: set.weight,
+      set_type: set.set_type,
+    }))
+  )
+
+  const res = await fetch(`${API_URL}/routines/${id}`, {
+    method: 'PUT',
+    credentials: 'include',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ name, sets, exercise_count }),
+  })
+
+  if (!res.ok) {
+    const body = await res.json().catch(() => null)
+    throw new ApiError(body?.message || 'No se pudo actualizar la rutina')
+  }
+
+  return res.json()
+}
+
 export async function LoadRoutines(){
   const res = await fetch(`${API_URL}/routines`,{
     method:'GET',

@@ -1,19 +1,48 @@
-import { useState } from 'react'
+import { useState} from 'react'
 import { CreateRoutine, ApiError } from '../services/routine.service'
-import type { Exercise, SetType } from '../types/RoutineTypes'
+import type { Exercise, SetRow } from '../types/RoutineTypes'
 
-const EMPTY_SET = (order: number) => ({
+const EMPTY_SET = (order: number): SetRow => ({
   order,
   reps: 10,
   weight: 0,
-  set_type: 'NORMAL' as SetType,
+  set_type: 'NORMAL',
 })
 
-export function useRoutineBuilder(onSaved: (name: string, exercises: Exercise[]) => void) {
-  const [name, setName] = useState('')
-  const [exercises, setExercises] = useState<Exercise[]>([])
-  const [isSaving, setIsSaving] = useState(false)
+export function useRoutineBuilder(
+  onSaved: (name: string, exercises: Exercise[]) => void,
+  initialRoutine?: { name: string; exercises: Exercise[] }
+) {
+  const [name, setName] = useState(initialRoutine?.name || '')
+  const [exercises, setExercises] = useState<Exercise[]>(() => {
+    if (!initialRoutine?.exercises) return []
+    return initialRoutine.exercises.map(ex => ({
+      ...ex,
+      sets: ex.sets.map((s, i) => ({
+        order: s.order ?? i + 1,
+        reps: s.reps ?? 10,
+        weight: s.weight ?? 0,
+        set_type: s.set_type ?? 'NORMAL',
+      }))
+    }))
+  })
+  const [isSaving, setIsSaving] = useState<boolean>(false)
   const [saveError, setSaveError] = useState<string | null>(null)
+
+  const canSave = name.trim().length > 0 && exercises.length > 0 && !isSaving
+
+  const setInitialData = (routine: { name: string; exercises: Exercise[] }) => {
+    setName(routine.name)
+    setExercises(routine.exercises.map(ex => ({
+      ...ex,
+      sets: ex.sets.map((s, i) => ({
+        order: s.order ?? i + 1,
+        reps: s.reps ?? 10,
+        weight: s.weight ?? 0,
+        set_type: s.set_type ?? 'NORMAL',
+      }))
+    })))
+  }
 
   const addExercise = (exercise: { exercise_id: number; name: string; photo_url?: string }) => {
     const alreadyAdded = exercises.some(e => e.exercise_id === exercise.exercise_id)
@@ -45,7 +74,7 @@ export function useRoutineBuilder(onSaved: (name: string, exercises: Exercise[])
         if (ex.exercise_id !== exerciseId) return ex
         const remaining = ex.sets
           .filter(s => s.order !== order)
-          .map((s, i) => ({ ...s, order: i + 1 })) // renumera consecutivo
+          .map((s, i) => ({ ...s, order: i + 1 }))
         return { ...ex, sets: remaining }
       })
     )
@@ -63,14 +92,12 @@ export function useRoutineBuilder(onSaved: (name: string, exercises: Exercise[])
         return {
           ...ex,
           sets: ex.sets.map(s =>
-            s.order === order ? ({ ...s, [field]: value } as typeof s) : s
+            s.order === order ? ({ ...s, [field]: value } as SetRow) : s
           ),
         }
       })
     )
   }
-
-  const canSave = name.trim().length > 0 && exercises.length > 0 && !isSaving
 
   const save = async () => {
     if (!canSave) return
@@ -78,7 +105,6 @@ export function useRoutineBuilder(onSaved: (name: string, exercises: Exercise[])
     setSaveError(null)
 
     try {
-      await CreateRoutine(name, exercises)
       onSaved(name, exercises)
     } catch (err) {
       console.log('Error al guardar rutina:', err)
@@ -101,5 +127,6 @@ export function useRoutineBuilder(onSaved: (name: string, exercises: Exercise[])
     removeSet,
     updateSet,
     save,
+    setInitialData,
   }
 }
