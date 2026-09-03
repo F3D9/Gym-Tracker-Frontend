@@ -1,5 +1,5 @@
 import { useState} from 'react'
-import { CreateRoutine, ApiError } from '../services/routine.service'
+import {ApiError } from '../services/routine.service'
 import type { Exercise, SetRow } from '../types/RoutineTypes'
 
 const EMPTY_SET = (order: number): SetRow => ({
